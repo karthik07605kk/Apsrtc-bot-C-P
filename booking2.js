@@ -240,7 +240,10 @@ const { chromium } = require('playwright');
         // Disabled to prevent accidental booking/payment.
         // Uncomment only when ready to proceed.
 
-        await page.locator('#BookNowBtn').click();
+        await page.getByRole('button', {
+    name: 'Confirm',
+    exact: true
+}).click();
 
     } catch (error) {
 
